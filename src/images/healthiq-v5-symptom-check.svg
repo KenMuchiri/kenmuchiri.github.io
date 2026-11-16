@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="960" viewBox="0 0 1440 960" fill="none">
+  <defs>
+    <linearGradient id="mint" x1="86" y1="68" x2="1325" y2="882" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E9F5F0"/>
+      <stop offset="1" stop-color="#DDECE7"/>
+    </linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#0D9B87"/>
+      <stop offset="1" stop-color="#087B77"/>
+    </linearGradient>
+    <filter id="phoneShadow" x="420" y="16" width="610" height="930" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="22" stdDeviation="25" flood-color="#1A4D41" flood-opacity=".2"/>
+    </filter>
+    <filter id="cardShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="11" flood-color="#245046" flood-opacity=".08"/>
+    </filter>
+    <clipPath id="screen">
+      <rect x="518" y="78" width="404" height="804" rx="39"/>
+    </clipPath>
+  </defs>
+  <rect width="1440" height="960" rx="26" fill="url(#mint)"/>
+  <circle cx="720" cy="473" r="363" fill="#EFF8F4" fill-opacity=".72"/>
+  <circle cx="720" cy="473" r="300" stroke="#C9E2D9" stroke-opacity=".8"/>
+  <circle cx="720" cy="473" r="342" stroke="#C9E2D9" stroke-opacity=".52" stroke-dasharray="3 9"/>
+
+  <g filter="url(#cardShadow)">
+    <rect x="104" y="306" width="300" height="202" rx="20" fill="#FFFFFF"/>
+  </g>
+  <circle cx="142" cy="347" r="17" fill="#E4F3ED"/>
+  <path d="M142 338v18M133 347h18" stroke="#128777" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="171" y="344" fill="#233A35" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700">A calmer first step</text>
+  <text x="130" y="386" fill="#657770" font-family="Inter,Arial,sans-serif" font-size="12">A guided check-in helps people</text>
+  <text x="130" y="405" fill="#657770" font-family="Inter,Arial,sans-serif" font-size="12">describe how they’re feeling,</text>
+  <text x="130" y="424" fill="#657770" font-family="Inter,Arial,sans-serif" font-size="12">one step at a time.</text>
+  <path d="M130 451H378" stroke="#ECF0EE"/>
+  <circle cx="138" cy="475" r="4" fill="#14927F"/>
+  <text x="151" y="479" fill="#75847E" font-family="Inter,Arial,sans-serif" font-size="10">Simple, accessible language</text>
+
+  <g filter="url(#cardShadow)">
+    <rect x="1032" y="560" width="292" height="181" rx="20" fill="#FFFFFF"/>
+  </g>
+  <circle cx="1070" cy="600" r="17" fill="#FFF1E6"/>
+  <path d="M1070 591v12M1070 608v.1" stroke="#C17A46" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="1099" y="597" fill="#624B37" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700">Clear, safe guidance</text>
+  <text x="1058" y="638" fill="#7A736A" font-family="Inter,Arial,sans-serif" font-size="11">The experience is designed to</text>
+  <text x="1058" y="656" fill="#7A736A" font-family="Inter,Arial,sans-serif" font-size="11">support a conversation with a</text>
+  <text x="1058" y="674" fill="#7A736A" font-family="Inter,Arial,sans-serif" font-size="11">qualified health professional.</text>
+  <rect x="1058" y="700" width="224" height="24" rx="12" fill="#FDF5EC"/>
+  <text x="1071" y="716" fill="#9B704A" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="600">Not for emergencies or diagnosis</text>
+
+  <g filter="url(#phoneShadow)">
+    <rect x="482" y="34" width="476" height="892" rx="59" fill="#1B2827"/>
+    <rect x="490" y="42" width="460" height="876" rx="53" fill="#FFFFFF"/>
+    <rect x="640" y="54" width="158" height="26" rx="13" fill="#1B2827"/>
+    <g clip-path="url(#screen)">
+      <rect x="518" y="78" width="404" height="804" fill="#FFFFFF"/>
+      <rect x="518" y="78" width="404" height="57" fill="#FFFFFF"/>
+      <path d="M518 134.5H922" stroke="#EDF1EF"/>
+      <rect x="541" y="94" width="28" height="28" rx="9" fill="url(#brand)"/>
+      <path d="M555 99v18M546 108h18" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+      <text x="578" y="113" fill="#243A35" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700">HealthIQ</text>
+      <circle cx="887" cy="108" r="15" fill="#F5F8F6"/>
+      <path d="M882 105h10M882 110h7" stroke="#6D7D76" stroke-width="1.5" stroke-linecap="round"/>
+
+      <text x="546" y="168" fill="#8A9791" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1">YOUR CHECK-IN</text>
+      <text x="546" y="198" fill="#233A35" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="700">Let’s understand how</text>
+      <text x="546" y="224" fill="#233A35" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="700">you’re feeling.</text>
+      <text x="546" y="249" fill="#82908A" font-family="Inter,Arial,sans-serif" font-size="11">A few questions help you prepare for a</text>
+      <text x="546" y="266" fill="#82908A" font-family="Inter,Arial,sans-serif" font-size="11">more informed conversation about your health.</text>
+
+      <rect x="546" y="287" width="348" height="64" rx="15" fill="#F1F7F4"/>
+      <circle cx="571" cy="319" r="14" fill="#DCEFE7"/>
+      <path d="M566 316h10M566 321h7" stroke="#128777" stroke-width="1.5" stroke-linecap="round"/>
+      <text x="595" y="314" fill="#59706A" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="600">Your answers stay private</text>
+      <text x="595" y="331" fill="#8A9892" font-family="Inter,Arial,sans-serif" font-size="9">You’re in control of what you share.</text>
+
+      <text x="546" y="386" fill="#2C403B" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700">What’s bothering you today?</text>
+      <text x="546" y="406" fill="#86938D" font-family="Inter,Arial,sans-serif" font-size="10">Select everything that feels relevant.</text>
+      <rect x="546" y="423" width="105" height="39" rx="12" fill="#E8F5F0" stroke="#80C4B2"/>
+      <circle cx="564" cy="442" r="5" fill="#168B7B"/>
+      <text x="577" y="446" fill="#176F64" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="600">Fever</text>
+      <rect x="660" y="423" width="111" height="39" rx="12" fill="#FFFFFF" stroke="#E2E9E6"/>
+      <path d="M679 438c-3 0-5 2-5 5s2 5 5 5 5-2 5-5-2-5-5-5Z" stroke="#9AA6A1" stroke-width="1.2"/>
+      <text x="693" y="446" fill="#63746D" font-family="Inter,Arial,sans-serif" font-size="10">Headache</text>
+      <rect x="780" y="423" width="105" height="39" rx="12" fill="#FFFFFF" stroke="#E2E9E6"/>
+      <circle cx="798" cy="442" r="5" stroke="#9AA6A1" stroke-width="1.2"/>
+      <text x="810" y="446" fill="#63746D" font-family="Inter,Arial,sans-serif" font-size="10">Fatigue</text>
+      <rect x="546" y="471" width="129" height="39" rx="12" fill="#FFFFFF" stroke="#E2E9E6"/>
+      <circle cx="565" cy="490" r="5" stroke="#9AA6A1" stroke-width="1.2"/>
+      <text x="578" y="494" fill="#63746D" font-family="Inter,Arial,sans-serif" font-size="10">Sore throat</text>
+      <rect x="684" y="471" width="201" height="39" rx="12" fill="#FFFFFF" stroke="#E2E9E6"/>
+      <path d="M703 490h10M708 485v10" stroke="#9AA6A1" stroke-width="1.2" stroke-linecap="round"/>
+      <text x="720" y="494" fill="#63746D" font-family="Inter,Arial,sans-serif" font-size="10">Something else</text>
+
+      <text x="546" y="551" fill="#2C403B" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700">How long have you felt this way?</text>
+      <rect x="546" y="566" width="80" height="37" rx="11" fill="#FFFFFF" stroke="#E2E9E6"/>
+      <text x="569" y="589" fill="#687972" font-family="Inter,Arial,sans-serif" font-size="10">Today</text>
+      <rect x="635" y="566" width="87" height="37" rx="11" fill="#E8F5F0" stroke="#80C4B2"/>
+      <text x="658" y="589" fill="#176F64" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="600">A few days</text>
+      <rect x="731" y="566" width="80" height="37" rx="11" fill="#FFFFFF" stroke="#E2E9E6"/>
+      <text x="753" y="589" fill="#687972" font-family="Inter,Arial,sans-serif" font-size="10">A week+</text>
+      <rect x="820" y="566" width="65" height="37" rx="11" fill="#FFFFFF" stroke="#E2E9E6"/>
+      <text x="838" y="589" fill="#687972" font-family="Inter,Arial,sans-serif" font-size="10">Not sure</text>
+
+      <text x="546" y="646" fill="#2C403B" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700">Anything else you’d like to add?</text>
+      <rect x="546" y="661" width="348" height="68" rx="12" fill="#FFFFFF" stroke="#E2E9E6"/>
+      <text x="562" y="685" fill="#A1ACA7" font-family="Inter,Arial,sans-serif" font-size="10">Share a little more, in your own words…</text>
+      <text x="562" y="711" fill="#B1BBB6" font-family="Inter,Arial,sans-serif" font-size="9">Optional</text>
+
+      <rect x="546" y="751" width="348" height="49" rx="13" fill="url(#brand)"/>
+      <text x="675" y="781" fill="#FFFFFF" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="600">Continue</text>
+      <path d="M763 770h13m-5-5 5 5-5 5" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="617" y="829" fill="#98A39E" font-family="Inter,Arial,sans-serif" font-size="9">HealthIQ helps prepare for care — it can’t diagnose.</text>
+      <rect x="664" y="857" width="112" height="5" rx="2.5" fill="#1B2827"/>
+    </g>
+  </g>
+  <rect x="1" y="1" width="1438" height="958" rx="25" stroke="#D1E2DB" stroke-width="2"/>
+</svg>

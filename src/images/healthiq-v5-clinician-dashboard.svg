@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="960" viewBox="0 0 1440 960" fill="none">
+  <defs>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#0D9B87"/>
+      <stop offset="1" stop-color="#087B77"/>
+    </linearGradient>
+    <linearGradient id="chart" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#D9F3EC"/>
+      <stop offset="1" stop-color="#EFF9F5"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#183A37" flood-opacity=".08"/>
+    </filter>
+    <clipPath id="frame">
+      <rect x="1" y="1" width="1438" height="958" rx="26"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1440" height="960" fill="#F4F7F6"/>
+    <rect width="1440" height="76" fill="#FFFFFF"/>
+    <path d="M0 75.5H1440" stroke="#E8EEEC"/>
+    <rect x="30" y="18" width="40" height="40" rx="13" fill="url(#brand)"/>
+    <path d="M50 26v24M38 38h24" stroke="white" stroke-width="4" stroke-linecap="round"/>
+    <text x="82" y="45" fill="#17312E" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="700">HealthIQ</text>
+    <rect x="215" y="27" width="1" height="22" fill="#E8EEEC"/>
+    <text x="237" y="43" fill="#64736F" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="500">Care workspace</text>
+    <rect x="984" y="18" width="247" height="40" rx="12" fill="#F6F8F7" stroke="#E8EEEC"/>
+    <circle cx="1007" cy="37" r="6" stroke="#84928E" stroke-width="1.7"/>
+    <path d="m1011.5 41.5 4 4" stroke="#84928E" stroke-width="1.7" stroke-linecap="round"/>
+    <text x="1026" y="42" fill="#96A19E" font-family="Inter,Arial,sans-serif" font-size="12">Search patients or records</text>
+    <circle cx="1268" cy="38" r="19" fill="#F0F6F4"/>
+    <path d="M1262 39a6 6 0 0 1 12 0c0 7 3 7 3 9h-18c0-2 3-2 3-9ZM1266 51h4" stroke="#566B66" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="1279" cy="25" r="4" fill="#E78D68"/>
+    <circle cx="1326" cy="38" r="20" fill="#D9EEE8"/>
+    <text x="1314" y="43" fill="#176F64" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700">NW</text>
+    <text x="1355" y="35" fill="#243A36" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="600">N. Wanjiku</text>
+    <text x="1355" y="51" fill="#84918D" font-family="Inter,Arial,sans-serif" font-size="10">Clinician</text>
+
+    <rect y="76" width="240" height="884" fill="#FFFFFF"/>
+    <path d="M239.5 76V960" stroke="#E8EEEC"/>
+    <text x="28" y="117" fill="#A2ADA9" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.4">WORKSPACE</text>
+    <rect x="15" y="132" width="210" height="44" rx="11" fill="#EAF6F2"/>
+    <rect x="15" y="132" width="3" height="44" rx="1.5" fill="#0D9B87"/>
+    <rect x="31" y="146" width="16" height="16" rx="4" stroke="#087F72" stroke-width="1.6"/>
+    <path d="M39 149v10M34 154h10" stroke="#087F72" stroke-width="1.5" stroke-linecap="round"/>
+    <text x="58" y="159" fill="#176F64" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="600">Overview</text>
+    <rect x="32" y="198" width="16" height="16" rx="4" stroke="#82908C" stroke-width="1.5"/>
+    <path d="M40 201v10M35 206h10" stroke="#82908C" stroke-width="1.4" stroke-linecap="round"/>
+    <text x="58" y="211" fill="#63716D" font-family="Inter,Arial,sans-serif" font-size="13">New assessment</text>
+    <circle cx="40" cy="251" r="7" stroke="#82908C" stroke-width="1.5"/>
+    <path d="M28 270c1-7 6-10 12-10s11 3 12 10" stroke="#82908C" stroke-width="1.5" stroke-linecap="round"/>
+    <text x="58" y="255" fill="#63716D" font-family="Inter,Arial,sans-serif" font-size="13">Patients</text>
+    <rect x="32" y="286" width="16" height="16" rx="3" stroke="#82908C" stroke-width="1.5"/>
+    <path d="M35 298v-4h3v4M41 298v-7h3v7" stroke="#82908C" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="58" y="300" fill="#63716D" font-family="Inter,Arial,sans-serif" font-size="13">Insights</text>
+    <path d="M28 337H212" stroke="#EDF0EF"/>
+    <text x="28" y="367" fill="#A2ADA9" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.4">YOUR TOOLS</text>
+    <circle cx="40" cy="401" r="8" stroke="#82908C" stroke-width="1.5"/>
+    <path d="M40 397v5l3 2" stroke="#82908C" stroke-width="1.4" stroke-linecap="round"/>
+    <text x="58" y="405" fill="#63716D" font-family="Inter,Arial,sans-serif" font-size="13">Follow-ups</text>
+    <path d="M33 441h14v16H33zM36 437h8v4M36 447h8M36 451h5" stroke="#82908C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="58" y="452" fill="#63716D" font-family="Inter,Arial,sans-serif" font-size="13">Health library</text>
+    <rect x="22" y="808" width="196" height="112" rx="14" fill="#F6F9F8"/>
+    <circle cx="43" cy="834" r="10" fill="#E3F3EE"/>
+    <path d="M43 828v12M37 834h12" stroke="#168E7E" stroke-width="1.7" stroke-linecap="round"/>
+    <text x="61" y="838" fill="#344743" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600">Care, with context</text>
+    <text x="36" y="865" fill="#788681" font-family="Inter,Arial,sans-serif" font-size="10">HealthIQ supports clinical</text>
+    <text x="36" y="880" fill="#788681" font-family="Inter,Arial,sans-serif" font-size="10">judgment. It does not replace it.</text>
+    <text x="36" y="902" fill="#128777" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="600">Learn about responsible AI  ↗</text>
+
+    <text x="276" y="128" fill="#87938F" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600">SUNDAY, NOVEMBER 16, 2026</text>
+    <text x="276" y="169" fill="#1D312D" font-family="Inter,Arial,sans-serif" font-size="27" font-weight="700">Good morning, Dr. Wanjiku</text>
+    <text x="276" y="193" fill="#77847F" font-family="Inter,Arial,sans-serif" font-size="13">A clear view of today’s care and the people who need you.</text>
+    <rect x="1212" y="143" width="194" height="44" rx="12" fill="url(#brand)"/>
+    <path d="M1234 165h16M1242 157v16" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+    <text x="1260" y="170" fill="#FFFFFF" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="600">Start assessment</text>
+
+    <g filter="url(#shadow)">
+      <rect x="276" y="216" width="263" height="112" rx="16" fill="#FFFFFF"/>
+      <rect x="553" y="216" width="263" height="112" rx="16" fill="#FFFFFF"/>
+      <rect x="830" y="216" width="263" height="112" rx="16" fill="#FFFFFF"/>
+      <rect x="1107" y="216" width="299" height="112" rx="16" fill="#FFFFFF"/>
+    </g>
+    <circle cx="307" cy="248" r="15" fill="#EAF6F2"/>
+    <path d="M307 240v16M299 248h16" stroke="#128777" stroke-width="1.7" stroke-linecap="round"/>
+    <text x="332" y="245" fill="#77847F" font-family="Inter,Arial,sans-serif" font-size="11">Assessments today</text>
+    <text x="300" y="292" fill="#20332F" font-family="Inter,Arial,sans-serif" font-size="28" font-weight="700">08</text>
+    <text x="347" y="291" fill="#128777" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="600">+2 from yesterday</text>
+    <circle cx="584" cy="248" r="15" fill="#FFF2E8"/>
+    <path d="M584 240v9l6 3" stroke="#D27D4A" stroke-width="1.7" stroke-linecap="round"/>
+    <text x="609" y="245" fill="#77847F" font-family="Inter,Arial,sans-serif" font-size="11">Follow-ups due</text>
+    <text x="577" y="292" fill="#20332F" font-family="Inter,Arial,sans-serif" font-size="28" font-weight="700">03</text>
+    <text x="624" y="291" fill="#77847F" font-family="Inter,Arial,sans-serif" font-size="10">Review when ready</text>
+    <circle cx="861" cy="248" r="15" fill="#EDF1FC"/>
+    <circle cx="861" cy="246" r="5" stroke="#6677C1" stroke-width="1.5"/>
+    <path d="M851 260c1-6 5-9 10-9s9 3 10 9" stroke="#6677C1" stroke-width="1.5" stroke-linecap="round"/>
+    <text x="886" y="245" fill="#77847F" font-family="Inter,Arial,sans-serif" font-size="11">Patients in your care</text>
+    <text x="854" y="292" fill="#20332F" font-family="Inter,Arial,sans-serif" font-size="28" font-weight="700">24</text>
+    <text x="902" y="291" fill="#77847F" font-family="Inter,Arial,sans-serif" font-size="10">Across 4 care teams</text>
+    <circle cx="1138" cy="248" r="15" fill="#F0EDFA"/>
+    <path d="M1130 251l5-5 4 3 7-8M1141 241h5v5" stroke="#8272B3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1163" y="245" fill="#77847F" font-family="Inter,Arial,sans-serif" font-size="11">Care plans updated</text>
+    <text x="1131" y="292" fill="#20332F" font-family="Inter,Arial,sans-serif" font-size="28" font-weight="700">06</text>
+    <text x="1179" y="291" fill="#77847F" font-family="Inter,Arial,sans-serif" font-size="10">This week</text>
+
+    <g filter="url(#shadow)">
+      <rect x="276" y="350" width="695" height="292" rx="16" fill="#FFFFFF"/>
+      <rect x="985" y="350" width="421" height="292" rx="16" fill="#FFFFFF"/>
+    </g>
+    <text x="300" y="385" fill="#243834" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700">A good place to start</text>
+    <text x="300" y="406" fill="#83908B" font-family="Inter,Arial,sans-serif" font-size="11">Choose a workflow for the person in front of you.</text>
+    <rect x="300" y="429" width="207" height="166" rx="13" fill="#F7FBF9" stroke="#DFECE7"/>
+    <circle cx="328" cy="459" r="16" fill="#E0F2EC"/>
+    <path d="M328 451v16M320 459h16" stroke="#128777" stroke-width="1.8" stroke-linecap="round"/>
+    <text x="318" y="502" fill="#203934" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700">Symptom check</text>
+    <text x="318" y="524" fill="#7B8984" font-family="Inter,Arial,sans-serif" font-size="10">Capture what’s happening</text>
+    <text x="318" y="540" fill="#7B8984" font-family="Inter,Arial,sans-serif" font-size="10">and review relevant context.</text>
+    <text x="318" y="575" fill="#118777" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700">Begin check  →</text>
+    <rect x="520" y="429" width="207" height="166" rx="13" fill="#FFFFFF" stroke="#E7ECEA"/>
+    <circle cx="548" cy="459" r="16" fill="#EEF1FA"/>
+    <path d="M542 455h12M542 460h12M542 465h8" stroke="#6978B7" stroke-width="1.5" stroke-linecap="round"/>
+    <text x="538" y="502" fill="#203934" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700">Patient history</text>
+    <text x="538" y="524" fill="#7B8984" font-family="Inter,Arial,sans-serif" font-size="10">Bring notes, allergies and</text>
+    <text x="538" y="540" fill="#7B8984" font-family="Inter,Arial,sans-serif" font-size="10">past visits into one view.</text>
+    <text x="538" y="575" fill="#6877B5" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700">Find a patient  →</text>
+    <rect x="740" y="429" width="207" height="166" rx="13" fill="#FFFFFF" stroke="#E7ECEA"/>
+    <circle cx="768" cy="459" r="16" fill="#FFF2E8"/>
+    <path d="M768 450v18M762 462l6 6 6-6" stroke="#D27D4A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="758" y="502" fill="#203934" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700">Follow-up visit</text>
+    <text x="758" y="524" fill="#7B8984" font-family="Inter,Arial,sans-serif" font-size="10">Continue a conversation</text>
+    <text x="758" y="540" fill="#7B8984" font-family="Inter,Arial,sans-serif" font-size="10">with a little more context.</text>
+    <text x="758" y="575" fill="#C67A4B" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700">Review follow-ups  →</text>
+
+    <text x="1010" y="385" fill="#243834" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700">Recent assessments</text>
+    <text x="1010" y="406" fill="#83908B" font-family="Inter,Arial,sans-serif" font-size="11">Your latest saved care notes</text>
+    <circle cx="1032" cy="448" r="16" fill="#E6F3EF"/>
+    <text x="1022" y="452" fill="#328477" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700">AM</text>
+    <text x="1060" y="445" fill="#364943" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600">Patient ••• 4821</text>
+    <text x="1060" y="462" fill="#89948F" font-family="Inter,Arial,sans-serif" font-size="10">Symptom check · 10:42 AM</text>
+    <rect x="1318" y="435" width="67" height="22" rx="11" fill="#EAF6F2"/>
+    <text x="1330" y="450" fill="#168375" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="600">Saved</text>
+    <path d="M1010 480H1382" stroke="#EDF0EF"/>
+    <circle cx="1032" cy="511" r="16" fill="#F1EEF8"/>
+    <text x="1022" y="515" fill="#7C6BAC" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700">JK</text>
+    <text x="1060" y="508" fill="#364943" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600">Patient ••• 1906</text>
+    <text x="1060" y="525" fill="#89948F" font-family="Inter,Arial,sans-serif" font-size="10">Follow-up · 9:18 AM</text>
+    <rect x="1318" y="498" width="67" height="22" rx="11" fill="#FFF4E8"/>
+    <text x="1324" y="513" fill="#B56F3D" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="600">Review</text>
+    <path d="M1010 543H1382" stroke="#EDF0EF"/>
+    <circle cx="1032" cy="574" r="16" fill="#EDF2F9"/>
+    <text x="1022" y="578" fill="#5E789C" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700">WT</text>
+    <text x="1060" y="571" fill="#364943" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600">Patient ••• 7403</text>
+    <text x="1060" y="588" fill="#89948F" font-family="Inter,Arial,sans-serif" font-size="10">Symptom check · Yesterday</text>
+    <text x="1010" y="621" fill="#118777" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700">View all assessments  →</text>
+
+    <g filter="url(#shadow)">
+      <rect x="276" y="662" width="695" height="240" rx="16" fill="#FFFFFF"/>
+      <rect x="985" y="662" width="421" height="240" rx="16" fill="#FFFFFF"/>
+    </g>
+    <text x="300" y="698" fill="#243834" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700">Assessment activity</text>
+    <text x="300" y="719" fill="#83908B" font-family="Inter,Arial,sans-serif" font-size="11">Your team’s saved assessments over the past week</text>
+    <rect x="798" y="680" width="148" height="30" rx="9" fill="#FFFFFF" stroke="#E6ECE9"/>
+    <text x="816" y="699" fill="#61716B" font-family="Inter,Arial,sans-serif" font-size="10">Last 7 days</text>
+    <path d="M329 755H925M329 791H925M329 827H925M329 863H925" stroke="#EDF1EF" stroke-dasharray="4 5"/>
+    <text x="301" y="758" fill="#A1ABA7" font-family="Inter,Arial,sans-serif" font-size="9">12</text>
+    <text x="305" y="794" fill="#A1ABA7" font-family="Inter,Arial,sans-serif" font-size="9">8</text>
+    <text x="305" y="830" fill="#A1ABA7" font-family="Inter,Arial,sans-serif" font-size="9">4</text>
+    <text x="307" y="866" fill="#A1ABA7" font-family="Inter,Arial,sans-serif" font-size="9">0</text>
+    <path d="M354 851C384 841 398 815 432 822s49 27 81 12 42-38 76-31 45 15 75-2 43-12 75-16 46 20 78 7 47-27 79-19 38-17 63-28v119H354z" fill="url(#chart)"/>
+    <path d="M354 851C384 841 398 815 432 822s49 27 81 12 42-38 76-31 45 15 75-2 43-12 75-16 46 20 78 7 47-27 79-19 38-17 63-28" stroke="#159782" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="432" cy="822" r="4" fill="#FFFFFF" stroke="#159782" stroke-width="2"/>
+    <circle cx="589" cy="803" r="4" fill="#FFFFFF" stroke="#159782" stroke-width="2"/>
+    <circle cx="744" cy="771" r="4" fill="#FFFFFF" stroke="#159782" stroke-width="2"/>
+    <circle cx="923" cy="745" r="4" fill="#FFFFFF" stroke="#159782" stroke-width="2"/>
+    <text x="348" y="886" fill="#9AA49F" font-family="Inter,Arial,sans-serif" font-size="9">Mon</text>
+    <text x="444" y="886" fill="#9AA49F" font-family="Inter,Arial,sans-serif" font-size="9">Tue</text>
+    <text x="540" y="886" fill="#9AA49F" font-family="Inter,Arial,sans-serif" font-size="9">Wed</text>
+    <text x="636" y="886" fill="#9AA49F" font-family="Inter,Arial,sans-serif" font-size="9">Thu</text>
+    <text x="732" y="886" fill="#9AA49F" font-family="Inter,Arial,sans-serif" font-size="9">Fri</text>
+    <text x="828" y="886" fill="#9AA49F" font-family="Inter,Arial,sans-serif" font-size="9">Sat</text>
+    <text x="920" y="886" fill="#9AA49F" font-family="Inter,Arial,sans-serif" font-size="9">Sun</text>
+
+    <text x="1010" y="698" fill="#243834" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700">Built for thoughtful care</text>
+    <text x="1010" y="719" fill="#83908B" font-family="Inter,Arial,sans-serif" font-size="11">Helpful context, with the clinician in control.</text>
+    <rect x="1010" y="743" width="371" height="67" rx="12" fill="#F3F8F6"/>
+    <circle cx="1036" cy="776" r="14" fill="#E2F2EC"/>
+    <path d="M1036 769v14M1029 776h14" stroke="#168A7B" stroke-width="1.5" stroke-linecap="round"/>
+    <text x="1060" y="772" fill="#334740" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600">Evidence alongside every insight</text>
+    <text x="1060" y="790" fill="#84918C" font-family="Inter,Arial,sans-serif" font-size="10">Review context before deciding what’s next.</text>
+    <rect x="1010" y="822" width="371" height="58" rx="12" fill="#FDF7F0"/>
+    <circle cx="1036" cy="851" r="12" fill="#F8E8D8"/>
+    <path d="M1036 844v8M1036 856v.1" stroke="#C37C47" stroke-width="1.8" stroke-linecap="round"/>
+    <text x="1060" y="847" fill="#785337" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="600">Decision support, not a diagnosis</text>
+    <text x="1060" y="864" fill="#9A806A" font-family="Inter,Arial,sans-serif" font-size="9">Clinical judgment always comes first.</text>
+  </g>
+  <rect x="1" y="1" width="1438" height="958" rx="26" stroke="#DAE3DF" stroke-width="2"/>
+</svg>
