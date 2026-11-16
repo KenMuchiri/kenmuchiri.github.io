@@ -55,39 +55,23 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Contact form — basic client-side handling (Formspree endpoint)
+  // Contact form — open a WhatsApp message with the submitted details.
   const form = document.getElementById("contact-form");
   if (form) {
-    form.addEventListener("submit", async (e) => {
+    form.addEventListener("submit", (e) => {
       e.preventDefault();
-      const msgBox = document.getElementById("form-messages");
-      const btn = form.querySelector("button[type=submit]");
-      const originalText = btn.textContent;
-      btn.textContent = "Sending...";
-      btn.disabled = true;
-      try {
-        const res = await fetch(form.action, {
-          method: "POST",
-          body: new FormData(form),
-          headers: { Accept: "application/json" },
-        });
-        if (res.ok) {
-          window.location.href = "/thankyou/";
-        } else {
-          if (msgBox) {
-            msgBox.textContent =
-              "Something went wrong — please email me directly instead.";
-          }
-        }
-      } catch (err) {
-        if (msgBox) {
-          msgBox.textContent =
-            "Something went wrong — please email me directly instead.";
-        }
-      } finally {
-        btn.textContent = originalText;
-        btn.disabled = false;
-      }
+      const formData = new FormData(form);
+      const message = [
+        "New message from kenmuchiri.github.io",
+        `Name: ${formData.get("name")}`,
+        `Email: ${formData.get("email")}`,
+        "",
+        formData.get("message"),
+      ].join("\n");
+      const whatsappUrl = `https://wa.me/254706219989?${new URLSearchParams({
+        text: message,
+      })}`;
+      window.location.href = whatsappUrl;
     });
   }
 
