@@ -322,6 +322,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const blogArticles = [
     {
+      href: "/blog/building-offline-first-ai-for-kenyan-mobile-applications.html",
+      title: "Building Offline-First AI for Kenyan Mobile Applications",
+      description: "Durable outboxes, local models, sync protocols, conflict handling, and server authority.",
+      topics: ["ai", "architecture", "mobile", "africa", "trust"],
+    },
+    {
+      href: "/blog/architecting-reliable-agentic-ai-for-african-startups.html",
+      title: "Architecting Reliable Agentic AI for African Startups",
+      description: "State machines, tool safety, evaluation, observability, and resilient execution in constrained environments.",
+      topics: ["ai", "architecture", "building", "africa", "trust"],
+    },
+    {
       href: "/blog/claude-conversations-touch-grass-karura-forest.html",
       title: "Claude Conversations: Touch Grass at Karura Forest",
       description: "A day away from the laptop, among good people, forest trails, and questions about AI and livelihoods in Kenya.",
@@ -562,6 +574,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const topicLabels = {
       ai: "AI",
       africa: "Africa",
+      architecture: "Architecture",
       building: "Building",
       community: "Community",
       design: "Design",
@@ -570,6 +583,7 @@ document.addEventListener("DOMContentLoaded", () => {
       finance: "Finance",
       founder: "Founder",
       kenya: "Kenya",
+      mobile: "Mobile",
       ownership: "Ownership",
       philosophy: "Philosophy",
       trust: "Trust",

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Building Offline-First AI for Kenyan Mobile Applications — Ken Muchiri</title>
+  <meta name="description"
+    content="A technical architecture for offline-first AI in Kenyan mobile applications: durable outboxes, local models, sync protocols, conflict handling, security, cost, and server authority.">
+  <link rel="canonical"
+    href="https://kenmuchiri.github.io/blog/building-offline-first-ai-for-kenyan-mobile-applications.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Building Offline-First AI for Kenyan Mobile Applications">
+  <meta property="og:description"
+    content="Designing resilient AI experiences for intermittent networks, constrained devices, and real-world African operations.">
+  <meta property="og:url"
+    content="https://kenmuchiri.github.io/blog/building-offline-first-ai-for-kenyan-mobile-applications.html">
+  <meta property="og:image" content="https://kenmuchiri.github.io/src/images/offline-first-ai-architecture.svg">
+  <meta property="og:site_name" content="Ken Muchiri">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Building Offline-First AI for Kenyan Mobile Applications">
+  <meta name="twitter:description"
+    content="Durable outboxes, local models, sync protocols, conflict handling, and server authority.">
+  <meta name="twitter:image" content="https://kenmuchiri.github.io/src/images/offline-first-ai-architecture.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link href="/src/main.css" rel="stylesheet">
+  <link rel="icon" href="/src/images/MUCHIRI.png">
+  <style>
+    .article-figure { margin:34px 0; padding:14px; border:1px solid #d4cec1; background:#fffdf8; }
+    .article-figure img { width:100%; height:auto; }
+    .article-figure figcaption { padding:10px 4px 2px; color:#758078; font:10px/1.5 var(--font-mono); letter-spacing:.5px; }
+    .article-body code { padding:2px 5px; border-radius:3px; background:#eae5da; font-family:var(--font-mono); font-size:13px; }
+    .article-body pre { overflow-x:auto; margin:24px 0; padding:18px; border-left:3px solid #176b67; background:#242a27; color:#edf2ec; font:12px/1.75 var(--font-mono); }
+    .article-body pre code { padding:0; background:none; color:inherit; font-size:inherit; }
+    .resilience-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:28px 0 34px; }
+    .resilience-node { min-height:138px; padding:16px; border:1px solid #d4cec1; background:#fffdf8; }
+    .resilience-node strong { display:block; margin-bottom:9px; color:#176b67; font:11px/1.3 var(--font-mono); text-transform:uppercase; }
+    .resilience-node span { color:#5e6861; font-size:13px; line-height:1.5; }
+    .article-callout { margin:30px 0; padding:20px 22px; border:1px solid #176b67; border-left-width:5px; background:rgba(23,107,103,.05); }
+    @media (max-width:760px) { .resilience-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+
+<body class="blog-page">
+  <nav class="site-nav">
+    <a href="/" class="brand">
+      <img src="/src/images/MUCHIRI.png" alt="Muchiri logo">
+      <span>MUCHIRI</span>
+    </a>
+    <div class="nav-links">
+      <a href="/">Home</a><a href="/about/">About</a><a href="/services/">Services</a>
+      <a href="/portfolio/">Work</a><a href="/blog/">Writing</a><a href="/contact/">Contact</a>
+    </div>
+    <a href="/contact/" class="nav-cta" style="color:#000;">Start a Conversation</a>
+    <button class="nav-toggle" aria-label="Toggle menu">&#9776;</button>
+  </nav>
+
+  <section style="padding-top:160px;">
+    <div class="wrap" style="max-width:720px; position:relative;">
+      <span class="eyebrow reveal" style="color:#176B67;">Mobile Systems &amp; AI</span>
+      <h1 class="reveal" style="font-size:44px;">Building Offline-First AI for Kenyan Mobile Applications</h1>
+      <p class="mono small reveal" style="color:var(--muted-2); margin-top:16px;">December 2026 &middot; 14 min read</p>
+      <div class="rule reveal" style="background:#176B67;"></div>
+
+      <div class="article-body reveal" style="color:#000;font-size:16px;line-height:1.9;">
+        <p class="lede">The most important property of an offline AI system is not that it continues generating text. It is that it continues preserving intent, does not fabricate confirmation, and safely merges a later server truth with work already performed on the device.</p>
+
+        <p>In Kenya, mobile connectivity is frequently variable rather than simply absent. A user may move from fibre to 4G, enter a weak-signal building, lose data for a few minutes, and later reconnect after a change in context. The engineering problem is therefore not “online versus offline.” It is the management of partial, delayed, and conflicting knowledge across devices and services.</p>
+
+        <p>A polished demo can make one API call, display a loading indicator, and assume success. Production requires a durable command model: local state is visible immediately, side effects are represented as records, network operations are asynchronous, and server outcomes are reconciled without guessing.</p>
+
+        <figure class="article-figure">
+          <img src="/src/images/offline-first-ai-architecture.svg"
+            alt="Offline-first AI architecture showing mobile state, sync orchestration, and server authority">
+          <figcaption>FIG. 01 &mdash; The mobile device captures intent; the server confirms and authorizes consequential outcomes.</figcaption>
+        </figure>
+
+        <h2 style="font-size:30px;margin:42px 0 18px;">1. Separate UI state from authoritative state</h2>
+        <p>The UI should optimistically reflect a predicted result, but it must retain the original command and the server record needed to correct that prediction. A balance should never be locally “decremented” by changing a display number only. It should be derived from a journal of accepted commands and the latest server snapshot.</p>
+
+        <pre><code>type Command =
+  | { type: "create_assessment"; payload: AssessmentDraft }
+  | { type: "submit_referral"; payload: ReferralRequest }
+  | { type: "update_profile"; payload: ProfilePatch };
+
+type OutboxRecord = {
+  commandId: string;
+  clientVersion: number;
+  createdAt: string;
+  retryCount: number;
+  status: "pending" | "sent" | "accepted" | "rejected";
+  command: Command;
+};</code></pre>
+
+        <p>The <code>commandId</code> is a stable idempotency key. If a network request returns a timeout, the client can resend it without creating duplicate work. If it already reached the server, the server responds with the original result. No agent or mobile screen should interpret a timeout as proof that nothing happened.</p>
+
+        <p>Client state has to distinguish <code>not_attempted</code>, <code>queued</code>, <code>acknowledged</code>, <code>confirmed</code>, and <code>failed</code>. Conflating those states produces misleading success messages and incorrect retries.</p>
+
+        <h2 style="font-size:30px;margin:42px 0 18px;">2. Make the outbox a first-class subsystem</h2>
+        <p>Offline-first does not mean storing JSON in a local array and hoping it survives process termination. Commands should be persisted in a transactional database, encrypted where appropriate, and processed serially until acknowledgement. The queue becomes a durable audit trail for the user’s intent.</p>
+
+        <pre><code>BEGIN TRANSACTION;
+INSERT INTO local_changes (
+  command_id, entity_id, base_version,
+  payload, created_at, status
+) VALUES (?, ?, ?, ?, ?, 'pending');
+COMMIT;</code></pre>
+
+        <p>Queue processing should be trigger-based: network becomes available, the app becomes foregrounded, a background task succeeds, or a retry deadline arrives. Backoff should include jitter and a maximum retry budget. The system must preserve commands for later rather than silently discarding them after a provider or network error.</p>
+
+        <p>Payload size matters. An outbox containing full documents and every user interaction is expensive to encrypt, transmit, and reconcile. Persist enough canonical data to reconstruct intent, while uploading media and large embeddings separately with progress and resume metadata.</p>
+
+        <div class="resilience-grid" aria-label="Offline resilience layers">
+          <div class="resilience-node"><strong>Capture</strong><span>Store user intent locally before asking for connectivity.</span></div>
+          <div class="resilience-node"><strong>Preserve</strong><span>Keep immutable command history and stable ids across retries.</span></div>
+          <div class="resilience-node"><strong>Confirm</strong><span>Replace optimistic state with the server’s accepted outcome.</span></div>
+        </div>
+
+        <h2 style="font-size:30px;margin:42px 0 18px;">3. Choose local, server, and hybrid intelligence deliberately</h2>
+        <p>Local models are valuable for classification, transcription, summarisation of downloaded documents, extraction, and low-latency assistance. They are not automatically better than server models. Memory, battery, thermal limits, model size, licensing, and update distribution all create product constraints.</p>
+
+        <p>A robust router should evaluate the task and environment:</p>
+
+        <pre><code>route(task, device, policy):
+  if task.requires_authorized_server_state:
+    require_server
+  if task.high_risk or evidence_incomplete:
+    require_human_review
+  if network == "offline" and task.supported_by_local_model:
+    execute_on_device
+  if device.thermal_limit or battery < 20:
+    defer_or_route_lightweight
+  otherwise:
+    execute_cloud_with_budget</code></pre>
+
+        <p>The local model should never receive unrestricted cloud credentials or imply that its answer has server authority. Offline completion is a tentative capability: it can draft, classify, explain, or prepare a command, but it cannot claim that a payment settled or a record was submitted.</p>
+
+        <h2 style="font-size:30px;margin:42px 0 18px;">4. Synchronise facts with versions, not timestamps alone</h2>
+        <p>A timestamp does not resolve a conflict. Two devices can make updates at different times from stale base states, and clock skew can change the apparent winner. Use version vectors, entity versions, or a server-assigned monotonically increasing revision. Each patch must declare the base version it modified.</p>
+
+        <pre><code>{
+  "entityId": "assessment_91",
+  "baseRevision": 184,
+  "patch": [
+    { "op": "replace", "path": "/status", "value": "submitted" },
+    { "op": "append", "path": "/events", "value": "offline_submission" }
+  ],
+  "commandId": "7d8d...4b",
+  "deviceId": "anon-hashed-device"
+}</code></pre>
+
+        <p>On <code>baseRevision != serverRevision</code>, do not overwrite. Produce a merge candidate or conflict record based on field semantics. A patch that changes <code>phoneNumber</code> and a patch that changes <code>lastVisitNotes</code> may merge cleanly. A concurrent refund and cancellation may require policy logic or human review. The system needs a conflict taxonomy, not a generic “last write wins” switch.</p>
+
+        <p>CRDTs are useful for append-only events, counters with defined semantics, and collaborative fields. They are not a substitute for domain rules in ledgers, approvals, identities, or eligibility decisions. The server remains the system of record for those invariants.</p>
+
+        <figure class="article-figure">
+          <img src="/src/images/ken-building-with-group.jpeg"
+            alt="Ken Muchiri collaborating with a software team around laptops">
+          <figcaption>FIG. 02 &mdash; Offline sync depends on product, backend, security, and client engineering agreeing on one command model.</figcaption>
+        </figure>
+
+        <h2 style="font-size:30px;margin:42px 0 18px;">5. Cache for meaning, but protect for authority</h2>
+        <p>Document retrieval can be local, but the local cache has to carry provenance and expiry. Store the source revision, retrieval timestamp, tenant, and trust state alongside embeddings. An answer generated from stale school policy or an old eligibility document must visibly carry that risk.</p>
+
+        <p>Personal and sensitive data should be encrypted at rest using platform-backed keys. Cache TTL should be threat-modelled by data class, not applied uniformly. Short-lived credentials must never become durable “sync credentials.” The local database should not have access to more data than the visible user workflow requires.</p>
+
+        <div class="article-callout">
+          <strong>Security rule:</strong> offline availability does not mean offline authority. A device may prepare a consequential action, but an authorized server must validate and confirm it.
+        </div>
+
+        <h2 style="font-size:30px;margin:42px 0 18px;">6. Sync degraded channels explicitly</h2>
+        <p>Mobile applications should measure more than a single network boolean. Track Wi-Fi, cellular generation, round-trip latency, packet loss, metered status, provider availability, and battery. A 200 KB command can be queued; a 80 MB video should wait for a connection rule the user understands.</p>
+
+        <p>Remote procedures should support resumable uploads, compressed payloads, delta snapshots, and a small protocol envelope. When bandwidth is poor, favour compact acknowledgements and critical deltas over re-downloading the entire account state.</p>
+
+        <pre><code>syncPlan:
+  acknowledgePendingCommands()
+  fetchLatestRevision()
+  receiveDeltaSince(lastRevision)
+  uploadSmallCommands()
+  scheduleLargeMediaWhenUnmetered()
+  refreshCriticalKnowledgeCache()
+  reconcileConflicts()</code></pre>
+
+        <p>This order is important. Acknowledging existing intent prevents duplicate submission. Reading the authoritative revision prevents blind patching. Large media or embeddings should not block a critical correction from synchronising.</p>
+
+        <h2 style="font-size:30px;margin:42px 0 18px;">7. Design conflict recovery as a user flow</h2>
+        <p>Not every conflict belongs in an alert. Simple field merges can be automatic and visible in history. A conflict involving a completed transaction, identity, consent, or policy result should show the competing values, the base value, the user’s likely intent, and the safe choices. Never use AI-generated language to rewrite legal or clinical facts during resolution.</p>
+
+        <p>The interface should explain progress honestly: “Saved on this device,” “Waiting for connection,” “Received by server, confirming,” “Confirmed,” or “Needs review.” “Synced” is a strong word and should describe a verified server state, not merely a successful HTTP request.</p>
+
+        <h2 style="font-size:30px;margin:42px 0 18px;">8. Measure sync health, not only model quality</h2>
+        <p>Offline AI requires a second telemetry system. Track queue age, outbox depth, retry amplification, acknowledgement latency, stale-state duration, conflict rate, local model success, server rejection rate, data usage, battery impact, and percentage of actions requiring human review.</p>
+
+        <ul>
+          <li>The 95th percentile queue age matters more than average sync success.</li>
+          <li>A large outbox with low acknowledgement is evidence of protocol or provider failure.</li>
+          <li>Repeated base-version conflicts indicate stale cache or poor client state hydration.</li>
+          <li>A high local-model completion rate may hide low server-acceptance quality.</li>
+          <li>Metered data usage and large payload retries should trigger cost reviews.</li>
+        </ul>
+
+        <p>Telemetry must be privacy-conscious. Use rotating device identifiers, minimise payload content, and redact model prompts and personal fields before they leave the device. Operational visibility should not recreate surveillance inside the system meant to reduce friction.</p>
+
+        <h2 style="font-size:30px;margin:42px 0 18px;">The resilience boundary</h2>
+        <p>Offline-first AI is not simply a model bundled into a mobile app. It is a distributed system that preserves user intent across uncertainty, makes authority explicit, and presents honest states to the user.</p>
+
+        <p>The practical baseline is a transactional outbox, stable idempotency identifiers, versioned entities, compact delta sync, a local capability tier, narrow credentials, encrypted caches, explicit conflict policies, and resumable media transfer. Add local models only where those boundaries are strong enough to contain them.</p>
+
+        <p>In constrained environments, graceful degradation is not a feature that comes after launch. It is the architecture. The system should remain useful during a network interruption and become more capable when connectivity returns—without claiming certainty that it does not possess.</p>
+      </div>
+
+      <a href="/blog/" class="btn btn-ghost reveal" style="margin-top:40px;">&larr; Back to Writing</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <a href="/" class="footer-name">Muchiri.</a>
+      <div class="footer-grid">
+        <p class="small mono" style="color:var(--muted); max-width:420px;">Notes on economics, philosophy, and technology. Built from Nairobi.</p>
+        <div class="footer-links">
+          <a href="/about/">About</a><a href="/portfolio/">Work</a><a href="/services/">Services</a>
+          <a href="/blog/">Writing</a><a href="/contact/">Contact</a>
+          <a href="https://alphaai.co.ke" target="_blank" rel="noopener">AlphaAI &rarr;</a>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <span>&copy; 2026 Ken Muchiri &middot; Nairobi, Kenya</span>
+        <span>Economics + Philosophy + Technology &middot; kenmuchiri.github.io</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/src/main.js"></script>
+</body>
+
+</html>
