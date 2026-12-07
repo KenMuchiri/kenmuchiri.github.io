@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" fill="none">
+  <rect width="1440" height="900" fill="#F7F5EE"/>
+  <rect x="54" y="54" width="1332" height="792" rx="24" fill="#FFFDF8" stroke="#D3CCBD" stroke-width="2"/>
+  <text x="96" y="112" fill="#176B67" font-family="Georgia,serif" font-size="24" font-weight="700">RELIABLE AGENT EXECUTION CONTROL PLANE</text>
+  <text x="96" y="145" fill="#758078" font-family="Courier New,monospace" font-size="16">Typed proposals, persisted state, narrow capabilities, verified side effects</text>
+
+  <g>
+    <rect x="96" y="205" width="220" height="116" rx="12" fill="#F1EEE5" stroke="#D3CCBD"/>
+    <text x="120" y="238" fill="#758078" font-family="Courier New,monospace" font-size="13">01 / REQUEST</text>
+    <text x="120" y="278" fill="#1D2521" font-family="Georgia,serif" font-size="23" font-weight="700">Observe</text>
+    <text x="120" y="302" fill="#5E6861" font-family="Arial,sans-serif" font-size="14">Tenant · channel · risk</text>
+
+    <path d="M316 263H384" stroke="#176B67" stroke-width="3"/>
+    <path d="M368 252L384 263L368 274" stroke="#176B67" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="384" y="205" width="220" height="116" rx="12" fill="#F1EEE5" stroke="#D3CCBD"/>
+    <text x="408" y="238" fill="#758078" font-family="Courier New,monospace" font-size="13">02 / MODEL</text>
+    <text x="408" y="278" fill="#1D2521" font-family="Georgia,serif" font-size="23" font-weight="700">Propose</text>
+    <text x="408" y="302" fill="#5E6861" font-family="Arial,sans-serif" font-size="14">Typed plan · stop rule</text>
+
+    <path d="M604 263H672" stroke="#176B67" stroke-width="3"/>
+    <path d="M656 252L672 263L656 274" stroke="#176B67" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="672" y="205" width="220" height="116" rx="12" fill="#176B67"/>
+    <text x="696" y="238" fill="#D5ECE8" font-family="Courier New,monospace" font-size="13">03 / POLICY</text>
+    <text x="696" y="278" fill="#FFFFFF" font-family="Georgia,serif" font-size="23" font-weight="700">Validate</text>
+    <text x="696" y="302" fill="#E8F4F2" font-family="Arial,sans-serif" font-size="14">Auth · schema · invariants</text>
+
+    <path d="M892 263H960" stroke="#176B67" stroke-width="3"/>
+    <path d="M944 252L960 263L944 274" stroke="#176B67" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="960" y="205" width="220" height="116" rx="12" fill="#F1EEE5" stroke="#D3CCBD"/>
+    <text x="984" y="238" fill="#758078" font-family="Courier New,monospace" font-size="13">04 / EXECUTE</text>
+    <text x="984" y="278" fill="#1D2521" font-family="Georgia,serif" font-size="23" font-weight="700">Act</text>
+    <text x="984" y="302" fill="#5E6861" font-family="Arial,sans-serif" font-size="14">Gateway · idempotency</text>
+
+    <path d="M1180 263H1248" stroke="#176B67" stroke-width="3"/>
+    <path d="M1232 252L1248 263L1232 274" stroke="#176B67" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="1248" y="205" width="138" height="116" rx="12" fill="#E8DFD1" stroke="#D3CCBD"/>
+    <text x="1272" y="238" fill="#758078" font-family="Courier New,monospace" font-size="13">05 / RESULT</text>
+    <text x="1272" y="278" fill="#1D2521" font-family="Georgia,serif" font-size="23" font-weight="700">Verify</text>
+  </g>
+
+  <rect x="96" y="374" width="1290" height="188" rx="16" fill="#242A27"/>
+  <text x="120" y="410" fill="#AFCBC6" font-family="Courier New,monospace" font-size="13">PERSISTED EXECUTION STATE</text>
+  <g font-family="Courier New,monospace">
+    <text x="120" y="452" fill="#EDF2EC" font-size="17">RECEIVED</text>
+    <path d="M230 446H278" stroke="#708A84" stroke-width="2"/>
+    <text x="300" y="452" fill="#EDF2EC" font-size="17">PLANNED</text>
+    <path d="M410 446H458" stroke="#708A84" stroke-width="2"/>
+    <text x="480" y="452" fill="#EDF2EC" font-size="17">AUTHORIZED</text>
+    <path d="M622 446H670" stroke="#708A84" stroke-width="2"/>
+    <text x="692" y="452" fill="#EDF2EC" font-size="17">WAITING_FOR_TOOL</text>
+    <path d="M928 446H976" stroke="#708A84" stroke-width="2"/>
+    <text x="998" y="452" fill="#EDF2EC" font-size="17">COMPLETED</text>
+  </g>
+  <text x="120" y="508" fill="#AFCBC6" font-family="Courier New,monospace" font-size="14">idempotency_key · context_hash · trace_id · expires_at · plan_version</text>
+  <text x="120" y="536" fill="#AFCBC6" font-family="Courier New,monospace" font-size="14">Every transition is replayable after timeout, restart, or network failure.</text>
+
+  <g>
+    <rect x="96" y="614" width="400" height="178" rx="16" fill="#F4F1E8" stroke="#D3CCBD"/>
+    <text x="120" y="652" fill="#B84F3D" font-family="Courier New,monospace" font-size="13">TOOL BOUNDARY</text>
+    <text x="120" y="690" fill="#1D2521" font-family="Georgia,serif" font-size="20" font-weight="700">Read vs. act</text>
+    <text x="120" y="720" fill="#5E6861" font-family="Arial,sans-serif" font-size="15">Separate retrieval from side effects.</text>
+    <text x="120" y="749" fill="#5E6861" font-family="Arial,sans-serif" font-size="15">Do not expose unrestricted credentials.</text>
+
+    <rect x="541" y="614" width="400" height="178" rx="16" fill="#F4F1E8" stroke="#D3CCBD"/>
+    <text x="565" y="652" fill="#B84F3D" font-family="Courier New,monospace" font-size="13">EVIDENCE</text>
+    <text x="565" y="690" fill="#1D2521" font-family="Georgia,serif" font-size="20" font-weight="700">Provenance</text>
+    <text x="565" y="720" fill="#5E6861" font-family="Arial,sans-serif" font-size="15">Chunk IDs · source · timestamp · score.</text>
+    <text x="565" y="749" fill="#5E6861" font-family="Arial,sans-serif" font-size="15">Low coverage becomes escalation.</text>
+
+    <rect x="986" y="614" width="400" height="178" rx="16" fill="#F4F1E8" stroke="#D3CCBD"/>
+    <text x="1010" y="652" fill="#B84F3D" font-family="Courier New,monospace" font-size="13">FAILURE MODEL</text>
+    <text x="1010" y="690" fill="#1D2521" font-family="Georgia,serif" font-size="20" font-weight="700">Recoverable</text>
+    <text x="1010" y="720" fill="#5E6861" font-family="Arial,sans-serif" font-size="15">Checkpoint · reconcile · route · escalate.</text>
+    <text x="1010" y="749" fill="#5E6861" font-family="Arial,sans-serif" font-size="15">Unknown side effects are not retried blindly.</text>
+  </g>
+</svg>

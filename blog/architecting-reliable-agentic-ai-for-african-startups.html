@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Architecting Reliable Agentic AI for African Startups — Ken Muchiri</title>
+  <meta name="description"
+    content="A technical architecture essay on building reliable agentic AI systems for African startups: state machines, tool safety, evaluation, observability, cost, and graceful degradation.">
+  <link rel="canonical"
+    href="https://kenmuchiri.github.io/blog/architecting-reliable-agentic-ai-for-african-startups.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Architecting Reliable Agentic AI for African Startups">
+  <meta property="og:description"
+    content="State machines, tool boundaries, evaluation, observability, and resilient execution in constrained environments.">
+  <meta property="og:url"
+    content="https://kenmuchiri.github.io/blog/architecting-reliable-agentic-ai-for-african-startups.html">
+  <meta property="og:image" content="https://kenmuchiri.github.io/src/images/agentic-ai-architecture.svg">
+  <meta property="og:site_name" content="Ken Muchiri">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Architecting Reliable Agentic AI for African Startups">
+  <meta name="twitter:description"
+    content="A systems architecture for reliable agents in constrained, real-world environments.">
+  <meta name="twitter:image" content="https://kenmuchiri.github.io/src/images/agentic-ai-architecture.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link href="/src/main.css" rel="stylesheet">
+  <link rel="icon" href="/src/images/MUCHIRI.png">
+  <style>
+    .article-figure {
+      margin: 34px 0;
+      padding: 14px;
+      border: 1px solid #d4cec1;
+      background: #fffdf8;
+    }
+    .article-figure img { width: 100%; height: auto; }
+    .article-figure figcaption {
+      padding: 10px 4px 2px;
+      color: #758078;
+      font: 10px/1.5 var(--font-mono);
+      letter-spacing: .5px;
+    }
+    .article-body code {
+      padding: 2px 5px;
+      border-radius: 3px;
+      background: #eae5da;
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+    .article-body pre {
+      overflow-x: auto;
+      margin: 24px 0;
+      padding: 18px;
+      border-left: 3px solid #176b67;
+      background: #242a27;
+      color: #edf2ec;
+      font: 12px/1.75 var(--font-mono);
+    }
+    .article-body pre code { padding: 0; background: none; color: inherit; font-size: inherit; }
+    .architecture-map {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 28px 0 34px;
+    }
+    .architecture-node {
+      min-height: 104px;
+      padding: 14px;
+      border: 1px solid #d4cec1;
+      background: #fffdf8;
+    }
+    .architecture-node strong {
+      display: block;
+      margin-bottom: 8px;
+      color: #176b67;
+      font: 11px/1.3 var(--font-mono);
+      text-transform: uppercase;
+    }
+    .architecture-node span { color: #5e6861; font-size: 13px; line-height: 1.5; }
+    .article-callout {
+      margin: 30px 0;
+      padding: 20px 22px;
+      border: 1px solid #176b67;
+      border-left-width: 5px;
+      background: rgba(23, 107, 103, .05);
+    }
+    @media (max-width: 760px) {
+      .architecture-map { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+
+<body class="blog-page">
+  <nav class="site-nav">
+    <a href="/" class="brand">
+      <img src="/src/images/MUCHIRI.png" alt="Muchiri logo">
+      <span>MUCHIRI</span>
+    </a>
+    <div class="nav-links">
+      <a href="/">Home</a><a href="/about/">About</a><a href="/services/">Services</a>
+      <a href="/portfolio/">Work</a><a href="/blog/">Writing</a><a href="/contact/">Contact</a>
+    </div>
+    <a href="/contact/" class="nav-cta" style="color:#000;">Start a Conversation</a>
+    <button class="nav-toggle" aria-label="Toggle menu">&#9776;</button>
+  </nav>
+
+  <section style="padding-top:160px;">
+    <div class="wrap" style="max-width:720px; position:relative;">
+      <span class="eyebrow reveal" style="color:#176B67;">Systems Architecture &amp; AI</span>
+      <h1 class="reveal" style="font-size:44px;">Architecting Reliable Agentic AI for African Startups</h1>
+      <p class="mono small reveal" style="color:var(--muted-2); margin-top:16px;">December 2026 &middot; 12 min read</p>
+      <div class="rule reveal" style="background:#176B67;"></div>
+
+      <div class="article-body reveal" style="color:#000; font-size:16px; line-height:1.9;">
+        <p class="lede">An agent is not a chat interface that happens to call a few APIs. It is a probabilistic controller operating in a real system of money, permissions, deadlines, infrastructure, and human consequences. Reliability therefore has to be engineered outside the model.</p>
+
+        <p>In production, a typical failure is not “the model hallucinated.” It is a more compositional failure: the model chose an invalid tool, tool output arrived in the wrong shape, the retry duplicated a payment, a stale context changed the intent, or a downstream service timed out. The language model contributes uncertainty, but the surrounding system determines whether that uncertainty becomes a safe action or an incident.</p>
+
+        <p>A useful architecture starts with a strict question: <em>what can the system do, under which state, and with what evidence?</em> If that cannot be answered mechanically, the system is too agentic for the capability it is permitted.</p>
+
+        <figure class="article-figure">
+          <img src="/src/images/agentic-ai-architecture.svg"
+            alt="Diagram of a reliable agent execution control plane with state, policy, tools, and verification">
+          <figcaption>FIG. 01 &mdash; The product is the control system around the model, not the model alone.</figcaption>
+        </figure>
+
+        <h2 style="font-size:30px; margin:42px 0 18px;">1. Model the execution as a state machine</h2>
+        <p>A large language model should not own the global control flow. It should produce structured proposals; deterministic code should validate, route, execute, or reject them. A compact workflow might look like:</p>
+
+        <div class="architecture-map" aria-label="Agent execution architecture">
+          <div class="architecture-node"><strong>Observe</strong><span>Input, channel, permissions, tenant, budget, and policy snapshot.</span></div>
+          <div class="architecture-node"><strong>Plan</strong><span>The model emits typed actions, arguments, and a stop condition.</span></div>
+          <div class="architecture-node"><strong>Validate</strong><span>Schema, authorization, idempotency, cost, and invariants are checked.</span></div>
+          <div class="architecture-node"><strong>Execute</strong><span>Tools run through an audited gateway with bounded retries.</span></div>
+        </div>
+
+        <p>The controller should transition through explicit states: <code>RECEIVED</code>, <code>AUTHORIZED</code>, <code>PLANNED</code>, <code>WAITING_FOR_TOOL</code>, <code>WAITING_FOR_HUMAN</code>, <code>COMPLETED</code>, or <code>FAILED</code>. Each transition must be persisted. The model is not then responsible for remembering what happened; it is given a reconstruction of the state that can be replayed after a process restart or network failure.</p>
+
+        <pre><code>type AgentJob = {
+  id: string;
+  tenantId: string;
+  state: AgentState;
+  allowedTools: string[];
+  traceId: string;
+  planVersion: number;
+  contextHash: string;
+  idempotencyKey: string;
+  expiresAt: string;
+};</code></pre>
+
+        <p>The <code>contextHash</code> detects a stale plan. The <code>idempotencyKey</code> protects side-effecting tools. The <code>expiresAt</code> prevents a delayed response from being treated as a live authorization. These are ordinary distributed systems controls—and precisely what turns a demo agent into an operable service.</p>
+
+        <h2 style="font-size:30px; margin:42px 0 18px;">2. Separate information tools from action tools</h2>
+        <p>Read operations and side effects need different trust boundaries. A weather lookup may be retried broadly. A payment initiation may require a fresh user authorization, tenant-scoped credentials, policy approval, and an exactly-once execution key. Never give a general-purpose model raw database credentials or unrestricted shell access and depend on a prompt to enforce policy.</p>
+
+        <p>Expose narrow, typed capabilities instead:</p>
+
+        <pre><code>create_refund({
+  invoiceId: uuid,
+  amountMinor: integer,
+  currency: "KES",
+  reasonCode: enum("duplicate", "cancelled", "service_failure")
+})</code></pre>
+
+        <p>The gateway should independently verify that the amount is within the caller’s limit, the invoice belongs to the tenant, the currency matches the ledger, and the request has not already produced a refund. This is policy enforcement at the action boundary, where a prompt cannot leak across a tenant or be weakened by a malformed completion.</p>
+
+        <div class="article-callout">
+          <strong>Security rule:</strong> tool descriptions are interfaces, prompts are UX, and authorization is code.
+          The first two influence behavior; the third decides what may happen.
+        </div>
+
+        <h2 style="font-size:30px; margin:42px 0 18px;">3. Retrieval should produce provenance, not prose</h2>
+        <p>Retrieval-augmented generation adds a useful data plane, but only if citations survive the pipeline. Chunk IDs, document versions, source timestamps, tenant identifiers, and retrieval scores should be retained as structured metadata. A generated answer should carry references and confidence from evidence, not merely an invitation to cite a footnote.</p>
+
+        <p>For mixed-language and noisy Kenyan data, lexical search and embedding search should be hybrid. A system should combine exact identifiers, terms, and multilingual semantic retrieval, then rerank candidates for freshness and relevance. A phone number, registration code, or invoice ID must not be left to probabilistic similarity.</p>
+
+        <p>Retrieval should also return <code>no_result</code> and <code>low_coverage</code> explicitly. The controller can then ask a clarification question, query another index, or route to a human. It should not silently synthesize an answer as though a missing result were a weak result.</p>
+
+        <h2 style="font-size:30px; margin:42px 0 18px;">4. Evaluation is a runtime system</h2>
+        <p>The first useful evaluation set is not “100 clever prompts.” It is a table of high-risk production paths: tool selection accuracy, argument validity, tenant isolation, policy escalation, contradiction detection, unsupported claim rates, recovery after tool failure, and cost per completed task.</p>
+
+        <pre><code>evaluation = {
+  task_success: 0.982,
+  critical_action_precision: 1.000,
+  unsupported_claim_rate: 0.007,
+  median_tool_calls: 3,
+  p95_latency_ms: 4200,
+  cost_per_completed_task_usd: 0.031
+}</code></pre>
+
+        <p>Numbers should be sliced by user language, channel, device, tool, model version, and tenant. One aggregate can hide catastrophic behavior in a small but important segment. Offline evaluation catches regressions before deployment; online evaluation captures real drift.</p>
+
+        <p>For LLM-based judges, pair them with deterministic assertions and a human-labelled set. A judge can measure style and incomplete evidence, but a test that charges a duplicate invoice or exposes another tenant’s record should never depend on a probabilistic judge for safety.</p>
+
+        <figure class="article-figure">
+          <img src="/src/images/ken-building-with-group.jpeg"
+            alt="Ken Muchiri working with a software team around laptops">
+          <figcaption>FIG. 02 &mdash; Production reliability is developed collaboratively, from interface to infrastructure.</figcaption>
+        </figure>
+
+        <h2 style="font-size:30px; margin:42px 0 18px;">5. Optimize for recoverable failure</h2>
+        <p>Constraints make failure normal. Mobile networks drop. Providers become unavailable. SMS arrives late. Power and exchange-rate assumptions change. Therefore, the system should preserve checkpoints and make every expensive or external operation resumable.</p>
+
+        <p>Retries need exponential backoff with jitter, a retry budget, and semantic classification. Repeating a request because it timed out is safe only when the downstream operation is idempotent. A timeout with unknown side effects should enter reconciliation: check state, compare the idempotency key, and only then expose a confirmed result to the user.</p>
+
+        <p>Cost-aware routing belongs in the controller. A low-stakes classifier can use a small or local model; planning and evidence synthesis may use a stronger model; a high-impact action can require a stronger model plus human approval. The architecture should route for outcome and risk, not merely choose the same model for every request.</p>
+
+        <h2 style="font-size:30px; margin:42px 0 18px;">6. Build observability into each agent step</h2>
+        <p>A trace should expose the state transition, model and prompt version, tool contract, authorization decision, retrieval provenance, token and latency usage, and final outcome. Secrets and personal data must be redacted before storage. Retain enough signal to reconstruct decisions without retaining unnecessary raw content.</p>
+
+        <p>Useful production alerts include:</p>
+        <ul>
+          <li>Critical action rejection or authorization drift.</li>
+          <li>Tool schema failures and retry amplification.</li>
+          <li>Evidence coverage falling below a task-specific threshold.</li>
+          <li>Median and percentile cost growth after a model or prompt change.</li>
+          <li>Human escalation rate increasing faster than task volume.</li>
+          <li>Tenant-level behavior inconsistent with the global success metric.</li>
+        </ul>
+
+        <p>The goal is not to collect every event. It is to preserve the smallest evidence graph that can explain why an agent took an action and what invariant failed if it did not.</p>
+
+        <h2 style="font-size:30px; margin:42px 0 18px;">The reliability boundary</h2>
+        <p>A startup should not make every task autonomous merely because an agent framework makes it possible. The right unit of autonomy is the reversible, bounded, measurable task. Increase autonomy only when evidence shows that the system can handle expected states, recover from failures, and remain inside authorization boundaries.</p>
+
+        <p>That discipline is especially important in African markets. Users carry real cost and real consequence in every interaction. Data is uneven, connectivity is variable, and teams often operate with small engineering headcount. A reliable system therefore needs fewer magical interactions and more explicit contracts.</p>
+
+        <p>The practical formula is simple: typed actions, persisted state, narrow tool permissions, provenance, deterministic policy checks, production evaluation, and resumable failures. The model provides proposal and synthesis. The system provides safety and continuity.</p>
+
+        <p>That division of responsibility is not a limitation on agentic AI. It is how it becomes useful enough to trust.</p>
+      </div>
+
+      <a href="/blog/" class="btn btn-ghost reveal" style="margin-top:40px;">&larr; Back to Writing</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <a href="/" class="footer-name">Muchiri.</a>
+      <div class="footer-grid">
+        <p class="small mono" style="color:var(--muted); max-width:420px;">Notes on economics, philosophy, and technology. Built from Nairobi.</p>
+        <div class="footer-links">
+          <a href="/about/">About</a><a href="/portfolio/">Work</a><a href="/services/">Services</a>
+          <a href="/blog/">Writing</a><a href="/contact/">Contact</a>
+          <a href="https://alphaai.co.ke" target="_blank" rel="noopener">AlphaAI &rarr;</a>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <span>&copy; 2026 Ken Muchiri &middot; Nairobi, Kenya</span>
+        <span>Economics + Philosophy + Technology &middot; kenmuchiri.github.io</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/src/main.js"></script>
+</body>
+
+</html>
