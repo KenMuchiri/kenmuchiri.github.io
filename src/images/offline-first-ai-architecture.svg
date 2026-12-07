@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" fill="none">
+  <rect width="1440" height="900" fill="#F7F5EE"/>
+  <rect x="54" y="54" width="1332" height="792" rx="24" fill="#FFFDF8" stroke="#D3CCBD" stroke-width="2"/>
+  <text x="96" y="112" fill="#176B67" font-family="Georgia,serif" font-size="24" font-weight="700">OFFLINE-FIRST AI EXECUTION ARCHITECTURE</text>
+  <text x="96" y="145" fill="#758078" font-family="Courier New,monospace" font-size="16">Mobile data plane · durable sync · server authority · human recovery</text>
+
+  <rect x="96" y="205" width="304" height="470" rx="18" fill="#F1EEE5" stroke="#D3CCBD" stroke-width="2"/>
+  <text x="120" y="244" fill="#758078" font-family="Courier New,monospace" font-size="13">MOBILE DEVICE</text>
+  <rect x="120" y="270" width="256" height="72" rx="10" fill="#FFFFFF" stroke="#D3CCBD"/>
+  <text x="140" y="301" fill="#1D2521" font-family="Georgia,serif" font-size="20" font-weight="700">Local UI state</text>
+  <text x="140" y="326" fill="#5E6861" font-family="Arial,sans-serif" font-size="14">Optimistic · cancellable · resumable</text>
+  <rect x="120" y="362" width="256" height="72" rx="10" fill="#FFFFFF" stroke="#D3CCBD"/>
+  <text x="140" y="393" fill="#1D2521" font-family="Georgia,serif" font-size="20" font-weight="700">Encrypted outbox</text>
+  <text x="140" y="418" fill="#5E6861" font-family="Arial,sans-serif" font-size="14">Command log · intent · idempotency</text>
+  <rect x="120" y="454" width="256" height="72" rx="10" fill="#FFFFFF" stroke="#D3CCBD"/>
+  <text x="140" y="485" fill="#1D2521" font-family="Georgia,serif" font-size="20" font-weight="700">Local intelligence</text>
+  <text x="140" y="510" fill="#5E6861" font-family="Arial,sans-serif" font-size="14">Small model · rules · cache · embeddings</text>
+  <rect x="120" y="546" width="256" height="72" rx="10" fill="#176B67"/>
+  <text x="140" y="577" fill="#FFFFFF" font-family="Georgia,serif" font-size="20" font-weight="700">Conflict resolution</text>
+  <text x="140" y="602" fill="#E8F4F2" font-family="Arial,sans-serif" font-size="14">Rebase · merge · request review</text>
+  <text x="120" y="650" fill="#758078" font-family="Courier New,monospace" font-size="12">No network required for safe local work</text>
+
+  <path d="M400 390H532" stroke="#176B67" stroke-width="4"/>
+  <path d="M516 379L532 390L516 401" stroke="#176B67" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="532" y="205" width="376" height="470" rx="18" fill="#242A27"/>
+  <text x="556" y="244" fill="#AFCBC6" font-family="Courier New,monospace" font-size="13">SYNC &amp; ORCHESTRATION</text>
+
+  <rect x="556" y="270" width="328" height="76" rx="10" fill="#343C38"/>
+  <text x="576" y="301" fill="#EDF2EC" font-family="Georgia,serif" font-size="20" font-weight="700">Durable command broker</text>
+  <text x="576" y="326" fill="#AFCBC6" font-family="Courier New,monospace" font-size="13">append · acknowledge · replay · deduplicate</text>
+
+  <rect x="556" y="366" width="328" height="76" rx="10" fill="#343C38"/>
+  <text x="576" y="397" fill="#EDF2EC" font-family="Georgia,serif" font-size="20" font-weight="700">Sync controller</text>
+  <text x="576" y="422" fill="#AFCBC6" font-family="Courier New,monospace" font-size="13">version vectors · snapshots · patch sets</text>
+
+  <rect x="556" y="462" width="328" height="76" rx="10" fill="#343C38"/>
+  <text x="576" y="493" fill="#EDF2EC" font-family="Georgia,serif" font-size="20" font-weight="700">Policy gateway</text>
+  <text x="576" y="518" fill="#AFCBC6" font-family="Courier New,monospace" font-size="13">tenant · entitlement · side-effect limit</text>
+
+  <rect x="556" y="558" width="328" height="76" rx="10" fill="#343C38"/>
+  <text x="576" y="589" fill="#EDF2EC" font-family="Georgia,serif" font-size="20" font-weight="700">Model router</text>
+  <text x="576" y="614" fill="#AFCBC6" font-family="Courier New,monospace" font-size="13">cloud · edge · local · human fallback</text>
+  <text x="556" y="650" fill="#AFCBC6" font-family="Courier New,monospace" font-size="12">Observed, checked, persisted, and replayable</text>
+
+  <path d="M908 390H1040" stroke="#176B67" stroke-width="4"/>
+  <path d="M1024 379L1040 390L1024 401" stroke="#176B67" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="1040" y="205" width="346" height="470" rx="18" fill="#F1EEE5" stroke="#D3CCBD" stroke-width="2"/>
+  <text x="1064" y="244" fill="#758078" font-family="Courier New,monospace" font-size="13">SERVER SYSTEM OF RECORD</text>
+
+  <rect x="1064" y="270" width="298" height="76" rx="10" fill="#FFFFFF" stroke="#D3CCBD"/>
+  <text x="1084" y="301" fill="#1D2521" font-family="Georgia,serif" font-size="20" font-weight="700">Authoritative ledger</text>
+  <text x="1084" y="326" fill="#5E6861" font-family="Arial,sans-serif" font-size="14">Facts, balances, approvals, audit</text>
+
+  <rect x="1064" y="366" width="298" height="76" rx="10" fill="#FFFFFF" stroke="#D3CCBD"/>
+  <text x="1084" y="397" fill="#1D2521" font-family="Georgia,serif" font-size="20" font-weight="700">Knowledge index</text>
+  <text x="1084" y="422" fill="#5E6861" font-family="Arial,sans-serif" font-size="14">Documents · embeddings · citations</text>
+
+  <rect x="1064" y="462" width="298" height="76" rx="10" fill="#FFFFFF" stroke="#D3CCBD"/>
+  <text x="1084" y="493" fill="#1D2521" font-family="Georgia,serif" font-size="20" font-weight="700">Cloud model pool</text>
+  <text x="1084" y="518" fill="#5E6861" font-family="Arial,sans-serif" font-size="14">High-quality · latency · cost aware</text>
+
+  <rect x="1064" y="558" width="298" height="76" rx="10" fill="#176B67"/>
+  <text x="1084" y="589" fill="#FFFFFF" font-family="Georgia,serif" font-size="20" font-weight="700">Human review queue</text>
+  <text x="1084" y="614" fill="#E8F4F2" font-family="Arial,sans-serif" font-size="14">Ambiguous · high-risk · disputed</text>
+  <text x="1064" y="650" fill="#758078" font-family="Courier New,monospace" font-size="12">Server wins only through declared rules</text>
+
+  <path d="M720 675V736" stroke="#176B67" stroke-width="3" stroke-dasharray="8 8"/>
+  <rect x="520" y="736" width="400" height="66" rx="12" fill="#E8DFD1" stroke="#D3CCBD"/>
+  <text x="544" y="764" fill="#758078" font-family="Courier New,monospace" font-size="12">SAFETY INVARIANT</text>
+  <text x="544" y="788" fill="#1D2521" font-family="Georgia,serif" font-size="17" font-weight="700">Local convenience never bypasses server authority.</text>
+</svg>
